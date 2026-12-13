@@ -1,0 +1,29 @@
+basalt-ledger-kv-cpp-rtx40
+Copyright 2026 the repository contributors
+
+This repository is a port and reproduction of:
+
+  Basalt-Ledger-KV
+  Copyright the Basalt-Ledger-KV contributors
+  Licensed under the Apache License, Version 2.0
+  https://github.com/bishikira/Basalt-Ledger-KV
+
+Specifically, the following parts derive from that project:
+
+  * the identifier rule and last-occurrence semantics of `recall/restore.py`,
+    reimplemented in `cpp/ledger.cpp`;
+  * the prompt assembly (system header, `Lookup request`, `Answer only:` tail,
+    empty-thinking marker) used by the benchmark commands;
+  * the grading rule (seven-digit codes with alphanumeric boundaries) used by
+    `ledger bench` / `ledger benchfull`.
+
+The benchmark inputs, pinned tokenizer fingerprints and the upstream grading
+functions remain in the upstream project and are not redistributed here.
+`benchmarks/repro_ledger.py` imports them from a local checkout on purpose, so
+that the reproduction cannot silently drift from the pinned experiment.
+
+Model weights are not included. Qwen4-35B-A3B is distributed by its authors
+under its own license; llama.cpp is MIT.
+
+Basalt (the inference engine used by the upstream GPU path) is MIT licensed and
+is not included here either.

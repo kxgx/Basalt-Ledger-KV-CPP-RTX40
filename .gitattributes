@@ -1,0 +1,5 @@
+# normalize line endings for GitHub
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary

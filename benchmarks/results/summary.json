@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "gpu": "NVIDIA RTX 4070 Ti SUPER 16GB (Ada, compute capability 8.9)",
+    "cpu": "AMD Ryzen 7 7840U (8C/16T)",
+    "ram_gb": 60,
+    "engine": "llama.cpp b13171",
+    "model": "Qwen4-35B-A3B UD-Q4_K_M (32.77 GB, 2 shards)",
+    "kv_cache": "q8_0",
+    "context_native": 1048576
+  },
+  "paper": {
+    "128k_full": "78/80",
+    "128k_readback": "79/80",
+    "1m_readback": "80/80",
+    "4m_readback": "80/80",
+    "1m_full": "52/80"
+  },
+  "arms": {
+    "128k_full": {
+      "set": "128K", "arm": "full KV", "ok": 78, "n": 80, "paper": "78/80",
+      "single": "63/64", "four": "15/16", "median_ms": 575, "impl": "cpp"
+    },
+    "128k_readback": {
+      "set": "128K", "arm": "readback", "ok": 79, "n": 80, "paper": "79/80",
+      "single": "64/64", "four": "15/16", "median_ms": 1226, "impl": "cpp"
+    },
+    "1m_readback": {
+      "set": "1M", "arm": "readback", "ok": 80, "n": 80, "paper": "80/80",
+      "single": "64/64", "four": "16/16", "median_ms": 1238, "impl": "cpp"
+    },
+    "4m_readback": {
+      "set": "4M", "arm": "readback", "ok": 80, "n": 80, "paper": "80/80",
+      "single": "64/64", "four": "16/16", "median_ms": 1225, "impl": "cpp"
+    },
+    "1m_full": {
+      "set": "1M", "arm": "full KV", "ok": 51, "n": 80, "paper": "52/80",
+      "single": "49/64", "four": "2/16", "median_ms": 12402, "impl": "cpp",
+      "prefill_s": 7636, "prefill_tokens": 1046467, "prefill_tok_s": 137,
+      "decode_tok_s": 0.83
+    }
+  },
+  "cost_comparison": {
+    "full_kv_1m": {"prepare_s": 7636, "decode_tok_s": 0.83, "per_question_ms": 12402, "ok": 51},
+    "readback_1m": {"prepare_s": 0.5, "decode_tok_s": 27.0, "per_question_ms": 1238, "ok": 80}
+  },
+  "notes": [
+    "Prompts are token-identical to the upstream experiment (validate() re-checks pinned fingerprints).",
+    "Grading uses the upstream recall.run.grade().",
+    "The upstream GPU path needs a Blackwell GPU (sm_120); this reproduction runs on Ada (sm_89)."
+  ]
+}

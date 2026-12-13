@@ -1,0 +1,27 @@
+# build output
+cpp/build/
+cpp/*.obj
+cpp/*.exe
+cpp/*.pdb
+cpp/*.ilk
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# local experiment artifacts (never commit: model inputs are regenerated)
+tokenizer-compat/
+work/
+*.gguf
+*.log
+*.err
+repro_*.json
+repro_*.csv
+
+# editors / os
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
